@@ -1,0 +1,39 @@
+<h1>Customer Management</h1>
+
+<nav>
+  <a href="/">Home</a> |
+  <a href="/customers/add_customer.html">Add New Customer</a>
+</nav>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Company</th>
+      <th>Contact</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each customers}}
+      <tr>
+        <td>{{customerID}}</td>
+        <td>{{companyName}}</td>
+        <td>{{contactName}}</td>
+        <td>{{email}}</td>
+        <td>{{phoneNumber}}</td>
+        <td>
+          <a href="/Customers/{{customerID}}/edit">Edit</a>
+          |
+          <form action="/Customers/delete" method="POST" style="display:inline;">
+            <input type="hidden" name="customerID" value="{{customerID}}">
+            <button type="submit" onclick="return confirm('Delete this customer?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

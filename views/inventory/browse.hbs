@@ -1,0 +1,39 @@
+<h1>Inventory</h1>
+
+<nav>
+  <a href="/">Home</a> |
+  <a href="/Inventory/create">Add Inventory Item</a>
+</nav>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Material Name</th>
+      <th>Material Type</th>
+      <th>Qty Available</th>
+      <th>Unit</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each inventory}}
+      <tr>
+        <td>{{inventoryID}}</td>
+        <td>{{materialName}}</td>
+        <td>{{materialType}}</td>
+        <td>{{quantityAvailable}}</td>
+        <td>{{unitOfMeasure}}</td>
+        <td>
+          <a href="/Inventory/{{inventoryID}}/edit">Edit</a>
+          |
+          <form action="/Inventory/delete" method="POST" style="display:inline;">
+            <input type="hidden" name="inventoryID" value="{{inventoryID}}">
+            <button type="submit" onclick="return confirm('Delete this inventory item?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

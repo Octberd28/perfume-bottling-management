@@ -1,0 +1,37 @@
+<h1>Products</h1>
+
+<nav>
+  <a href="/">Home</a> |
+  <a href="/Products/create">Add New Product</a>
+</nav>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Unit Size (mL)</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each products}}
+      <tr>
+        <td>{{productID}}</td>
+        <td>{{productName}}</td>
+        <td>{{productType}}</td>
+        <td>{{unitSizeML}}</td>
+        <td>
+          <a href="/Products/{{productID}}/edit">Edit</a>
+          |
+          <form action="/Products/delete" method="POST" style="display:inline;">
+            <input type="hidden" name="productID" value="{{productID}}">
+            <button type="submit" onclick="return confirm('Delete this product?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

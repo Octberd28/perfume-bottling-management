@@ -1,0 +1,39 @@
+<h1>Product Materials (Recipes)</h1>
+
+<nav>
+  <a href="/">Home</a> |
+  <a href="/ProductMaterials/create">Define Recipe</a>
+</nav>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Product</th>
+      <th>Material</th>
+      <th>Qty Required</th>
+      <th>Unit</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each rows}}
+      <tr>
+        <td>{{productMaterialID}}</td>
+        <td>{{productName}}</td>
+        <td>{{materialName}}</td>
+        <td>{{quantityRequired}}</td>
+        <td>{{unitOfMeasure}}</td>
+        <td>
+          <a href="/ProductMaterials/{{productMaterialID}}/edit">Edit</a>
+          |
+          <form action="/ProductMaterials/delete" method="POST" style="display:inline;">
+            <input type="hidden" name="productMaterialID" value="{{productMaterialID}}">
+            <button type="submit" onclick="return confirm('Delete this recipe row?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

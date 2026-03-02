@@ -1,0 +1,20 @@
+{
+  "name": "perfumeproject",
+  "version": "1.0.0",
+  "description": "Perfume Bottling & Packaging Management System - Group 64",
+  "main": "app.js",
+  "scripts": {
+    "development": "npx nodemon app.js",
+    "production": "npx forever start app.js",
+    "stop_production": "npx forever stop app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-handlebars": "^8.0.6",
+    "forever": "^1.0.1",
+    "mysql2": "^3.18.2",
+    "nodemon": "^3.1.9"
+  },
+  "author": "Mazen Balasta, Octavio Bernard, Gavin Black",
+  "license": "ISC"
+}

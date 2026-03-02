@@ -1,0 +1,29 @@
+<h1>Register New Brand</h1>
+
+<nav>
+  <a href="/Customers">Back to List</a>
+</nav>
+
+<form action="/Customers/create" method="POST">
+  <p>
+    <label>Company Name:</label>
+    <input type="text" name="create_customer_companyName" required>
+  </p>
+
+  <p>
+    <label>Contact Name:</label>
+    <input type="text" name="create_customer_contactName" required>
+  </p>
+
+  <p>
+    <label>Email:</label>
+    <input type="email" name="create_customer_email" required>
+  </p>
+
+  <p>
+    <label>Phone Number:</label>
+    <input type="text" name="create_customer_phone">
+  </p>
+
+  <button type="submit">Register Brand</button>
+</form>

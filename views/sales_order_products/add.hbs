@@ -1,0 +1,32 @@
+<h1>Add Line Item to Sales Order</h1>
+
+<nav>
+  <a href="/SalesOrderProducts">Back to Line Items</a>
+</nav>
+
+<form action="/SalesOrderProducts/create" method="POST">
+  <p>
+    <label>Sales Order:</label>
+    <select name="salesOrderID" required>
+      {{#each orders}}
+        <option value="{{salesOrderID}}">{{label}}</option>
+      {{/each}}
+    </select>
+  </p>
+
+  <p>
+    <label>Product:</label>
+    <select name="productID" required>
+      {{#each products}}
+        <option value="{{productID}}">{{label}}</option>
+      {{/each}}
+    </select>
+  </p>
+
+  <p>
+    <label>Quantity:</label>
+    <input type="number" name="quantity" min="1" step="1" required>
+  </p>
+
+  <button type="submit">Add Item</button>
+</form>

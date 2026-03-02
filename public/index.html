@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfume Bottling System | Group 64 Admin</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; color: #333; }
+        header { background: #f4f4f4; padding: 20px; border-bottom: 3px solid #ddd; margin-bottom: 20px; }
+        .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #ddd; padding: 15px; border-radius: 8px; background: #fff; }
+        .card h3 { margin-top: 0; color: #2c3e50; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .crud-links { margin-top: 10px; }
+        .crud-links a { display: inline-block; margin-right: 10px; padding: 5px 10px; background: #3498db; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9em; }
+        .crud-links a:hover { background: #2980b9; }
+        .description { font-style: italic; font-size: 0.9em; color: #666; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Perfume Bottling & Packaging Management</h1>
+    <p><strong>Group 64:</strong>Octavio Bernard, Gavin Black</p>
+    <p>Project Step 3: Design UI Interface + DML SQL</p>
+</header>
+
+<main>
+    <div class="container">
+        <div class="card">
+            <h3>1. Customers</h3>
+            <p class="description">Brands that contract manufacturing services.</p>
+            <div class="crud-links">
+                <a href="/Customers">Browse List</a>
+                <a href="/Customers/create">Add New</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>2. Sales Orders</h3>
+            <p class="description">Tracks service requests and their current production status.</p>
+            <div class="crud-links">
+                <a href="/SalesOrders">Browse Orders</a>
+                <a href="/SalesOrders/create">Create Order</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>3. Products</h3>
+            <p class="description">Specifications for perfumes and deodorants being bottled.</p>
+            <div class="crud-links">
+                <a href="/Products">Product Catalog</a>
+                <a href="/Products/create">Define Variant</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>4. Inventory</h3>
+            <p class="description">Raw materials including fragrance oils, bases, and packaging.</p>
+            <div class="crud-links">
+                <a href="/Inventory">Check Stock</a>
+                <a href="/Inventory/create">Add Materials</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>5. Sales Order Products</h3>
+            <p class="description">Associative table: Links specific products and quantities to orders.</p>
+            <div class="crud-links">
+                <a href="/SalesOrderProducts">View Line Items</a>
+                <a href="/SalesOrderProducts/create">Add Item to Order</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>6. Product Materials</h3>
+            <p class="description">Associative table: The "Recipes" defining material requirements per unit.</p>
+            <div class="crud-links">
+                <a href="/ProductMaterials">Browse Recipes</a>
+                <a href="/ProductMaterials/create">Define Recipe</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <hr>
+    <p>&copy; 2026 Perfume Bottling Co. | CS 340 Project Submission</p>
+</footer>
+
+</body>
+</html>

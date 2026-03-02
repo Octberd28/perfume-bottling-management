@@ -1,0 +1,37 @@
+<h1>Sales Orders</h1>
+
+<nav>
+  <a href="/">Home</a> |
+  <a href="/SalesOrders/create">Create Sales Order</a>
+</nav>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>Order Date</th>
+      <th>Status</th>
+      <th>Customer</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each orders}}
+      <tr>
+        <td>{{salesOrderID}}</td>
+        <td>{{orderDate}}</td>
+        <td>{{status}}</td>
+        <td>{{companyName}}</td>
+        <td>
+          <a href="/SalesOrders/{{salesOrderID}}/edit">Edit</a>
+          |
+          <form action="/SalesOrders/delete" method="POST" style="display:inline;">
+            <input type="hidden" name="salesOrderID" value="{{salesOrderID}}">
+            <button type="submit" onclick="return confirm('Delete this order?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

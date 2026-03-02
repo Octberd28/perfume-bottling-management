@@ -1,0 +1,40 @@
+<h1>Edit Line Item</h1>
+
+<nav>
+  <a href="/SalesOrderProducts">Back to Line Items</a>
+</nav>
+
+<h2>Editing Line Item ID: {{sop.salesOrderProductsID}}</h2>
+
+<form action="/SalesOrderProducts/update" method="POST">
+  <input type="hidden" name="salesOrderProductsID" value="{{sop.salesOrderProductsID}}">
+
+  <p>
+    <label>Sales Order:</label>
+    <select name="salesOrderID" required>
+      {{#each orders}}
+        <option value="{{salesOrderID}}" {{#ifEquals salesOrderID ../sop.salesOrderID}}selected{{/ifEquals}}>
+          {{label}}
+        </option>
+      {{/each}}
+    </select>
+  </p>
+
+  <p>
+    <label>Product:</label>
+    <select name="productID" required>
+      {{#each products}}
+        <option value="{{productID}}" {{#ifEquals productID ../sop.productID}}selected{{/ifEquals}}>
+          {{label}}
+        </option>
+      {{/each}}
+    </select>
+  </p>
+
+  <p>
+    <label>Quantity:</label>
+    <input type="number" name="quantity" min="1" step="1" value="{{sop.quantity}}" required>
+  </p>
+
+  <button type="submit">Save</button>
+</form>

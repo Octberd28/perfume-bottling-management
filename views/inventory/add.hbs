@@ -1,0 +1,29 @@
+<h1>Add Inventory Item</h1>
+
+<nav>
+  <a href="/Inventory">Back to Inventory</a>
+</nav>
+
+<form action="/Inventory/create" method="POST">
+  <p>
+    <label>Material Name:</label>
+    <input type="text" name="materialName" required>
+  </p>
+
+  <p>
+    <label>Material Type:</label>
+    <input type="text" name="materialType" required>
+  </p>
+
+  <p>
+    <label>Quantity Available:</label>
+    <input type="number" name="quantityAvailable" step="0.01" min="0" required>
+  </p>
+
+  <p>
+    <label>Unit of Measure:</label>
+    <input type="text" name="unitOfMeasure" required>
+  </p>
+
+  <button type="submit">Add Item</button>
+</form>

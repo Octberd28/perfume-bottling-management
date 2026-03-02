@@ -1,0 +1,41 @@
+<h1>Edit Recipe Row</h1>
+
+<nav>
+  <a href="/ProductMaterials">Back to Recipes</a>
+</nav>
+
+<h2>Editing Recipe ID: {{pm.productMaterialID}}</h2>
+
+<form action="/ProductMaterials/update" method="POST">
+  <input type="hidden" name="productMaterialID" value="{{pm.productMaterialID}}">
+
+  <p>
+    <label>Product:</label>
+    <select name="productID" required>
+      {{#each products}}
+        <option value="{{productID}}" {{#ifEquals productID ../pm.productID}}selected{{/ifEquals}}>
+          {{productName}}
+        </option>
+      {{/each}}
+    </select>
+  </p>
+
+  <p>
+    <label>Material:</label>
+    <select name="inventoryID" required>
+      {{#each inventory}}
+        <option value="{{inventoryID}}" {{#ifEquals inventoryID ../pm.inventoryID}}selected{{/ifEquals}}>
+          {{materialName}} ({{unitOfMeasure}})
+        </option>
+      {{/each}}
+    </select>
+  </p>
+
+  <p>
+    <label>Quantity Required (per 1 unit):</label>
+    <input type="number" name="quantityRequired" step="0.01" min="0"
+           value="{{pm.quantityRequired}}" required>
+  </p>
+
+  <button type="submit">Save</button>
+</form>

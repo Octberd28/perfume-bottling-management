@@ -1,0 +1,28 @@
+<h1>Edit Product</h1>
+
+<nav>
+  <a href="/Products">Back to Products</a>
+</nav>
+
+<h2>Editing Product ID: {{product.productID}}</h2>
+
+<form action="/Products/update" method="POST">
+  <input type="hidden" name="productID" value="{{product.productID}}">
+
+  <p>
+    <label>Product Name:</label>
+    <input type="text" name="productName" value="{{product.productName}}" required>
+  </p>
+
+  <p>
+    <label>Product Type:</label>
+    <input type="text" name="productType" value="{{product.productType}}" required>
+  </p>
+
+  <p>
+    <label>Unit Size (mL):</label>
+    <input type="number" name="unitSizeML" min="1" step="1" value="{{product.unitSizeML}}" required>
+  </p>
+
+  <button type="submit">Save</button>
+</form>

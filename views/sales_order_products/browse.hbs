@@ -1,0 +1,41 @@
+<h1>Sales Order Products (Line Items)</h1>
+
+<nav>
+  <a href="/">Home</a> |
+  <a href="/SalesOrderProducts/create">Add Line Item</a>
+</nav>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Order</th>
+      <th>Customer</th>
+      <th>Status</th>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each rows}}
+      <tr>
+        <td>{{salesOrderProductsID}}</td>
+        <td>{{salesOrderID}}</td>
+        <td>{{companyName}}</td>
+        <td>{{status}}</td>
+        <td>{{productName}} ({{unitSizeML}}mL)</td>
+        <td>{{quantity}}</td>
+        <td>
+          <a href="/SalesOrderProducts/{{salesOrderProductsID}}/edit">Edit</a>
+          |
+          <form action="/SalesOrderProducts/delete" method="POST" style="display:inline;">
+            <input type="hidden" name="salesOrderProductsID" value="{{salesOrderProductsID}}">
+            <button type="submit" onclick="return confirm('Remove this line item?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

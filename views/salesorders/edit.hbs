@@ -1,0 +1,38 @@
+<h1>Edit Sales Order</h1>
+
+<nav>
+  <a href="/SalesOrders">Back to Orders</a>
+</nav>
+
+<h2>Editing Order ID: {{order.salesOrderID}}</h2>
+
+<form action="/SalesOrders/update" method="POST">
+  <input type="hidden" name="salesOrderID" value="{{order.salesOrderID}}">
+
+  <p>
+    <label>Order Date:</label>
+    <input type="date" name="orderDate" value="{{order.orderDate}}" required>
+  </p>
+
+  <p>
+    <label>Status:</label>
+    <select name="status" required>
+      {{#each statuses}}
+        <option value="{{this}}" {{#ifEquals this ../order.status}}selected{{/ifEquals}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </p>
+
+  <p>
+    <label>Customer:</label>
+    <select name="customerID" required>
+      {{#each customers}}
+        <option value="{{customerID}}" {{#ifEquals customerID ../order.customerID}}selected{{/ifEquals}}>
+          {{companyName}}
+        </option>
+      {{/each}}
+    </select>
+  </p>
+
+  <button type="submit">Save</button>
+</form>
